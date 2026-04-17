@@ -1,0 +1,267 @@
+/* Design System: The Digital Curator - Exact from Design.md */
+
+:root {
+  /* Colors: Tonal Sophistication */
+  --surface: #f6fafa;
+  --surface-container-low: #eef5f4;
+  --surface-container-lowest: #ffffff;
+  --surface-container-high: #e1eae9;
+  --primary: #516262;
+  --primary-dim: #455656;
+  --on-surface: #2a3434;
+  --on-surface-variant: #566161;
+  --on-primary: #e9fdfc;
+  --secondary-container: #f8dfc0;
+  --on-secondary-container: #604f38;
+  --outline-variant: #a9b4b4;
+  --tertiary: #3b637d;
+
+  /* Typography scales */
+  --headline-md: 1.75rem;
+  --title-sm: 1rem;
+  --body-md: 0.875rem;
+  --label-md: 0.75rem;
+}
+
+/* Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.6;
+  color: var(--on-surface);
+  background: var(--surface);
+  min-height: 100vh;
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Profile Card - Asymmetrical, tonal elevation */
+.profile-card {
+  background: var(--surface-container-lowest);
+  padding: 2rem 1.5rem 2rem;
+  border-radius: 1.5rem;
+  max-width: 400px;
+  width: 100%;
+  /* margin: 1rem; */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  /* Placed on implicit surface-container-low via body */
+}
+
+.profile-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(42, 52, 52, 0.06); /* Ambient shadow, tinted on_surface */
+}
+
+.profile-card header {
+  padding-bottom: 15px;
+  text-align: center;
+  /* NO border-bottom */
+}
+
+.user-name {
+  font-size: var(--headline-md);
+  font-weight: 700;
+  color: var(--on-surface);
+  line-height: 1.2;
+  font-family: 'Manrope', sans-serif;
+}
+
+.user-bio {
+  padding: 10px;
+  text-align: center;
+  color: var(--on-surface-variant);
+  font-size: var(--body-md);
+  line-height: 1.6;
+  font-family: 'Manrope', sans-serif;
+}
+
+.user-time {
+  padding: 1rem;
+  background: var(--surface-container-low);
+  text-align: center;
+  font-family: monospace;
+  font-size: 0.9rem;
+  color: var(--on-surface-variant);
+  /* NO border-bottom, tonal bg only */
+  margin-bottom: 1.5rem;
+}
+
+/* Avatar - Ghost border */
+.avatar-container {
+  text-align: center;
+}
+
+.profile-card img[data-testid="test-user-avatar"] {
+  width: 120px;
+  height: 120px;
+  border-radius: 9999px; /* full circular */
+  object-fit: cover;
+  outline: 0.125rem solid rgba(169, 180, 180, 0.15); /* Ghost border: outline-variant 15% */
+  margin-bottom: 0.5rem;
+  /* NO hard border/shadow */
+}
+
+.avatar-container figcaption {
+  font-size: var(--label-md);
+  color: var(--on-surface-variant);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Social Links - Primary gradient buttons */
+.social-links {
+  list-style: none;
+  padding: 1.5rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  /* NO border-bottom */
+}
+
+.social-links li a {
+  display: block;
+  padding: 0.75rem 1rem;
+  background: linear-gradient(to right, var(--primary), var(--primary-dim));
+  color: var(--on-primary);
+  text-decoration: none;
+  border-radius: 0.75rem; /* md */
+  font-weight: 500;
+  transition: all 0.2s ease;
+  text-align: center;
+  font-family: 'Manrope', sans-serif;
+}
+
+.social-links li a:hover,
+.social-links li a:focus {
+  transform: translateX(4px);
+  outline: none;
+  box-shadow: 0 4px 12px rgba(81, 98, 98, 0.3);
+}
+
+/* Sections - Tonal shifts, no dividers */
+section {
+  padding: 1.5rem 10px;
+  background: var(--surface-container-low); /* Subtle nesting */
+  margin: 1rem 0;
+  border-radius: 0.75rem;
+}
+
+section h3 {
+  font-size: var(--title-sm);
+  color: var(--on-surface);
+  margin-bottom: 1rem;
+  font-family: 'Manrope', sans-serif;
+  font-weight: 600;
+  /* NO border-bottom */
+}
+
+.hobbies-list,
+.dislikes-list {
+  list-style: none;
+}
+
+.hobbies-list li,
+.dislikes-list li {
+  padding: 0.5rem 0;
+  padding-left: 1.5rem;
+  position: relative;
+  color: var(--on-surface-variant);
+  font-family: 'Manrope', sans-serif;
+}
+
+.hobbies-list li::before {
+  content: "❤";
+  position: absolute;
+  left: 0;
+  color: var(--tertiary);
+}
+
+.dislikes-list li::before {
+  content: "✕";
+  position: absolute;
+  left: 0;
+  color: var(--on-secondary-container);
+}
+
+/* Responsive - Tonal grid */
+@media (min-width: 768px) {
+  .profile-card {
+    max-width: 500px;
+    display: block;
+    padding: 1.5rem;
+  }
+  
+  .profile-card header {
+    grid-area: header;
+  }
+  
+  .avatar-container {
+    grid-area: avatar;
+    padding: 1rem 1rem 1rem 0;
+    align-self: start;
+  }
+  
+  .user-bio {
+    grid-area: content;
+    padding: 0 1.5rem 1rem 0;
+    text-align: center;
+    margin-bottom: 0;
+  }
+  
+  .user-time {
+    grid-area: content-end; /* Custom adjust */
+    padding: 1rem 1.5rem 1rem 0;
+    margin: 0;
+  }
+  
+  .social-links {
+    grid-area: social;
+    padding: 1.5rem 1.5rem 1.5rem 0;
+    /* NO border-right, use section bg */
+  }
+  
+  .hobbies-list,
+  .dislikes-list {
+    padding-right: 1.5rem;
+  }
+
+  section {
+    margin: 0.5rem 0;
+  }
+
+  
+}
+
+/* High contrast */
+@media (prefers-contrast: high) {
+  .profile-card {
+    outline: 2px solid var(--on-surface);
+  }
+  
+  .social-links li a:focus {
+    outline: 3px solid var(--on-primary);
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+

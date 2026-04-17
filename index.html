@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile Card</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main role="main">
+    <article data-testid="test-profile-card" class="profile-card">
+      <header>
+        <h2 data-testid="test-user-name" class="user-name">Olawale Raji</h2>
+      </header>
+      <p data-testid="test-user-bio" class="user-bio">
+         My journey into frontend development started from a place of pure curiosity, I wanted to know how to bring static designs to life. Whether it’s optimizing web performance or ensuring accessibility, my goal is always to make the web look and feel incredible for users.
+      </p>
+      <div data-testid="test-user-time" class="user-time" aria-live="polite">
+        Loading current time...
+      </div>
+      <figure class="avatar-container">
+        <img 
+          data-testid="test-user-avatar" 
+          src="Image/IMG_20250606_093428_872.jpg" 
+          alt="Profile photo of Olawale Raji" 
+          loading="lazy">
+        <figcaption>Olawale Raji</figcaption>
+      </figure>
+
+       <nav aria-label="Social links">
+        <ul data-testid="test-user-social-links" class="social-links">
+          <li>
+            <a 
+              href="https://x.com/OlawaleRAJII" 
+              data-testid="test-user-social-twitter" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              aria-label="Follow Olawale on Twitter">
+              Twitter
+            </a>
+          </li>
+          <li>
+            <a 
+              href="https://github.com/Raji-Olawale" 
+              data-testid="test-user-social-github" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              aria-label="Olawale GitHub profile">
+              GitHub
+            </a>
+          </li>
+          <li>
+            <a 
+              href="https://www.linkedin.com/in/olawale-raji-aa7997209/" 
+              data-testid="test-user-social-linkedin" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              aria-label="Connect with Olawale on LinkedIn">
+              LinkedIn
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <section aria-labelledby="hobbies-heading">
+        <h3 id="hobbies-heading">Hobbies</h3>
+        <ul data-testid="test-user-hobbies" class="hobbies-list">
+          <li>Coding</li>
+          <li>Visual Storytelling</li>
+        </ul>
+      </section>
+      <section aria-labelledby="dislikes-heading">
+        <h3 id="dislikes-heading">Dislikes</h3>
+        <ul data-testid="test-user-dislikes" class="dislikes-list">
+          <li>Loud Noises</li>
+        </ul>
+      </section>
+    </article> 
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
